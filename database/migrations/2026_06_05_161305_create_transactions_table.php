@@ -22,7 +22,8 @@ return new class extends Migration
             $table->string('nombre');               // Ej: nombre de la tarjeta o cuenta
             $table->string('numero')->nullable();   // Número de cuenta o tarjeta (opcional)
             $table->string('debito')->nullable();   // Número de tarjeta de débito (opcional)
-            $table->timestamps();
+            $table->timestamp('created_at')->useCurrent();
+            $table->timestamp('updated_at')->useCurrent()->useCurrentOnUpdate();
         });
     }
 
